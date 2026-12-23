@@ -1,0 +1,21 @@
+{
+  "n_test": 191,
+  "gain_fused_minus_direct_test": 0.005523987372726857,
+  "paired_bootstrap_delta_macro_f1": {
+    "n_boot": 2000,
+    "seed": 2026,
+    "mean": 0.005919461908096844,
+    "ci95": [
+      -0.03803339012235281,
+      0.04372476979778951
+    ]
+  },
+  "nine_class_oof_macro_f1": 0.2700711768440499,
+  "n_train_oof": 2062,
+  "consistency_checks": {
+    "test_n_pairs_csv_equals_json": true,
+    "direct_macro_f1_matches_json_within_5e-5": true,
+    "fused_macro_f1_matches_json_within_5e-5": true
+  }
+}
+{'coarse_direct': 0.427, 'fused_alpha_0.85': 0.4325, 'argmax_nine_mapped_diagnostic': 0.4855}

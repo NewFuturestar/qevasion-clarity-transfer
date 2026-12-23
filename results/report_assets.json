@@ -1,0 +1,151 @@
+{
+  "best_model": {
+    "key": "tfidf",
+    "name": "TF-IDF + LR",
+    "macro_f1": 0.4422,
+    "per_class": {
+      "Clear Reply": {
+        "n": 79,
+        "p": 0.3069,
+        "r": 0.3924,
+        "f1": 0.3444
+      },
+      "Ambivalent": {
+        "n": 206,
+        "p": 0.7358,
+        "r": 0.6893,
+        "f1": 0.7118
+      },
+      "Clear Non-Reply": {
+        "n": 23,
+        "p": 0.3571,
+        "r": 0.2174,
+        "f1": 0.2703
+      }
+    },
+    "cm": [
+      [
+        31,
+        43,
+        5
+      ],
+      [
+        60,
+        142,
+        4
+      ],
+      [
+        10,
+        8,
+        5
+      ]
+    ],
+    "pred_csv": "pred_tfidf.csv",
+    "per_class_note": "seed 42 单次运行",
+    "table3_row": {
+      "accuracy": 0.5779,
+      "macro_p": 0.4666,
+      "macro_r": 0.433,
+      "macro_f1": 0.4422
+    }
+  },
+  "error_cases": [
+    {
+      "uid": "test-11",
+      "true": "Clear Reply",
+      "pred": "Ambivalent",
+      "q": "多国部队应采取什么形式、由谁领导？",
+      "a": "In terms of the troops … requires international consensus … we'll participate …",
+      "etype": "长而空泛但被标注为明确回答",
+      "why": "回答共 193 词，通篇以 in terms of、international consensus、we'll participate 等程序性表述铺陈，始终未直接给出部队形态或领导国。标注员将其判为明确回答（承认已作实质回应），但词袋模型只看到大量泛化词汇、缺少 yes/no 等明确标记词，因而归入模糊类。这说明'回答是否清晰'依赖对问答对应关系的语义判断，而不仅是措辞的确定程度。",
+      "a_words": 193,
+      "group": "UNKNOWN"
+    },
+    {
+      "uid": "test-4",
+      "true": "Ambivalent",
+      "pred": "Clear Reply",
+      "q": "是否认可美伊卫生官员关于伊拉克人死亡人数的报告？",
+      "a": "No, I don't consider it a credible report … a lot of innocent people have died …",
+      "etype": "句首显式否定词触发表面捷径",
+      "why": "回答以 No, I don't consider it a credible report 开头，随后质疑报告可信度并转向评价伊拉克人的勇气，并未正面回应死亡数字这一提问焦点。TF-IDF 高权重特征中 no、sep no 恰是 Clear Reply 的最强正向词，句首否定直接把该样本推向明确回答类。这是词袋模型依赖表面词汇、把'否认前提'误当'回答问题'的典型错误。",
+      "a_words": 140,
+      "group": "UNKNOWN"
+    },
+    {
+      "uid": "test-32",
+      "true": "Clear Non-Reply",
+      "pred": "Ambivalent",
+      "q": "能否进一步说明你对此的想法？",
+      "a": "No, I appreciate you trying to drag me in the '08 race … concerned about high gasoline prices.",
+      "etype": "拒答信号被后续转移话题内容稀释",
+      "why": "回答句首以 No, I appreciate you trying to drag me in the '08 race 明确拒绝卷入大选话题，属于典型的明确不回答；但后半段用了 128 词谈油价与白宫关切，语料中包含大量实质内容。模型按全文词频加权后把拒答信号稀释，误判为模糊回答。由此可见拒答标记的位置与局部性，比全文长度更能决定类别，长文本平均池化会损失这一信息。",
+      "a_words": 128,
+      "group": "UNKNOWN"
+    },
+    {
+      "uid": "test-29",
+      "true": "Clear Non-Reply",
+      "pred": "Clear Reply",
+      "q": "若欧盟下周未获伊朗明确答复，你是否预见某种结果？",
+      "a": "I said I wasn't going to answer a hypothetical; now you're trying to get me to answer a hypothetical …",
+      "etype": "元话语式拒答稀少，被后续肯定语气带偏",
+      "why": "回答用元话语直接声明'我不回答假设性问题'，是全集里最明确的拒答形式，但随后 300 余词以 we're firm in our resolve、I talked to President 等肯定式陈述展开。测试集中 Clear Non-Reply 仅 23 条，此类元话语样本极少，模型未学到其判别特征，反而被后段肯定语气推向 Clear Reply。这是类别稀缺 + 长文本稀释叠加造成的最严重误判方向。",
+      "a_words": 317,
+      "group": "UNKNOWN"
+    },
+    {
+      "uid": "test-16",
+      "true": "Ambivalent",
+      "pred": "Clear Non-Reply",
+      "q": "总统赦免的标准是什么？",
+      "a": "I don't have the criterion in front of me … but we have a strict criterion …",
+      "etype": "部分回答与明确不回答的边界模糊",
+      "why": "回答先说'标准不在手边'，随后补充'我们确有严格标准，由司法部与白宫法律顾问执行'，实际给出了部分信息但未列出具体标准，故标注为模糊/矛盾。其中 don't have、haven't 与拒答类的高权重特征 don't know / don't 高度相似，模型把'部分回答'误归为'明确不回答'。反映三分类边界本身依赖标注员对信息量的主观判断。",
+      "a_words": 83,
+      "group": "UNKNOWN"
+    }
+  ],
+  "qe_samples": {
+    "Clear Reply": {
+      "text_a": "Q. Of the Biden administration. And accused the United States of containing China while pushing for diplomatic talks.How would you respond to that? An",
+      "text_b": "Well, look, first of all, theI am sincere about getting the relationship right. And one of the things that is going on now is, China is beginning to change some of the rules of the game, in terms of t",
+      "group": "Joseph R. Biden",
+      "label": "Clear Reply"
+    },
+    "Ambivalent": {
+      "text_a": "Q. Of the Biden administration. And accused the United States of containing China while pushing for diplomatic talks.How would you respond to that? An",
+      "text_b": "Well, look, first of all, theI am sincere about getting the relationship right. And one of the things that is going on now is, China is beginning to change some of the rules of the game, in terms of t",
+      "group": "Joseph R. Biden",
+      "label": "Ambivalent"
+    },
+    "Clear Non-Reply": {
+      "text_a": "Q. What did you talk about with him?",
+      "text_b": "We talked about what we talked about at the conference overall. We talked about stability. We talked about making sure that the Third Worldtheexcuse meThird Worldthe Southern Hemisphere had access to ",
+      "group": "Joseph R. Biden",
+      "label": "Clear Non-Reply"
+    }
+  },
+  "qnli_sample": {
+    "text_a": "Which desert is encroaching into northeastern Nigeria?",
+    "text_b": "In the Sahel region, rain is less than 500 millimetres (20 in) per year and the Sahara Desert is encroaching.",
+    "label": "Clear Reply",
+    "group": "qnli_train",
+    "raw": "entailment"
+  },
+  "transfer_lengths": {
+    "transfer_train": {
+      "avg_q_words": 9.9,
+      "avg_a_words": 26.2
+    },
+    "transfer_test": {
+      "avg_q_words": 10.0,
+      "avg_a_words": 27.6
+    },
+    "unit": "词（whitespace 分词）"
+  },
+  "figures": {
+    "fig3": "figs/fig3_confusion.png",
+    "fig5": "figs/fig5_hierarchy_map.png"
+  }
+}

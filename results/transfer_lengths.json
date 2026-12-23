@@ -1,0 +1,11 @@
+{
+  "transfer_train": {
+    "avg_q_words": 9.9,
+    "avg_a_words": 26.2
+  },
+  "transfer_test": {
+    "avg_q_words": 10.0,
+    "avg_a_words": 27.6
+  },
+  "unit": "词（whitespace 分词）"
+}

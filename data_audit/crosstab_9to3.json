@@ -1,0 +1,28 @@
+{
+  "mapping": {
+    "Explicit": "Clear Reply",
+    "Dodging": "Ambivalent",
+    "Implicit": "Ambivalent",
+    "General": "Ambivalent",
+    "Deflection": "Ambivalent",
+    "Partial/half-answer": "Ambivalent",
+    "Declining to answer": "Clear Non-Reply",
+    "Claims ignorance": "Clear Non-Reply",
+    "Clarification": "Clear Non-Reply"
+  },
+  "cells": {
+    "Explicit||Clear Reply": 1052,
+    "General||Ambivalent": 386,
+    "Partial/half-answer||Ambivalent": 79,
+    "Dodging||Ambivalent": 706,
+    "Implicit||Ambivalent": 488,
+    "Deflection||Ambivalent": 381,
+    "Declining to answer||Clear Non-Reply": 145,
+    "Claims ignorance||Clear Non-Reply": 119,
+    "Clarification||Clear Non-Reply": 92
+  },
+  "consistent": 3448,
+  "total": 3448,
+  "consistency_rate": 1.0,
+  "note": "每个 9 类只落入唯一 3 类，映射为纯映射，无跨类混淆。"
+}

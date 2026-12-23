@@ -1,0 +1,10 @@
+target=qnli  train=3000 test=2000
+target label dist: {'Clear Non-Reply': 1011, 'Clear Reply': 989}
+         accuracy         macro_p         macro_r         macro_f1         binary_macro_f1        
+             mean     std    mean     std    mean     std     mean     std            mean     std
+setting                                                                                           
+A_原方法基线    0.4293  0.0000  0.4287  0.0000  0.4792  0.0000   0.4270  0.0000          0.6022  0.0000
+B_迁移数据基线   0.8085  0.0000  0.5391  0.0000  0.5391  0.0000   0.5390  0.0000          0.8085  0.0000
+C_直接迁移     0.2635  0.0000  0.3901  0.0000  0.1757  0.0000   0.2422  0.0000          0.3633  0.0000
+D_适配后训练    0.6987  0.0133  0.4757  0.0106  0.4650  0.0088   0.4638  0.0086          0.6958  0.0129
+saved E:/workbuddy data/2026-12-08-08-51-15/output/nlp-exp-20261208\results\transfer_qnli.json

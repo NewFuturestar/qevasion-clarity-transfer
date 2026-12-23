@@ -1,0 +1,24 @@
+{
+  "confusion_matrix": [
+    [
+      46,
+      20,
+      13
+    ],
+    [
+      132,
+      60,
+      14
+    ],
+    [
+      3,
+      13,
+      7
+    ]
+  ],
+  "labels_order": [
+    "Clear Reply",
+    "Ambivalent",
+    "Clear Non-Reply"
+  ]
+}

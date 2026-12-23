@@ -1,0 +1,16 @@
+# 轻量复核 verify_artifacts.py 仅需：
+numpy>=1.26
+pandas>=2.0
+
+# 重新训练/特征抽取（原始实验环境；本包不分发模型与数据）：
+torch>=2.0
+transformers>=4.46
+datasets>=2.15
+scikit-learn>=1.3
+scipy>=1.10
+matplotlib>=3.7
+seaborn>=0.12
+pyarrow>=14.0
+joblib>=1.3
+sentencepiece
+protobuf>=5.26

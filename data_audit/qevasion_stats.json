@@ -1,0 +1,45 @@
+{
+  "dropped_empty": 0,
+  "dropped_bad_label": 0,
+  "splits": {
+    "test": {
+      "n": 308,
+      "label_dist": {
+        "Ambivalent": 206,
+        "Clear Reply": 79,
+        "Clear Non-Reply": 23
+      },
+      "avg_q_words": 58.5,
+      "avg_a_words": 326.3,
+      "avg_q_chars": 333.3,
+      "avg_a_chars": 1856.3,
+      "missing_question": 0,
+      "missing_answer": 0
+    },
+    "train": {
+      "n": 3448,
+      "label_dist": {
+        "Ambivalent": 2040,
+        "Clear Reply": 1052,
+        "Clear Non-Reply": 356
+      },
+      "avg_q_words": 61.5,
+      "avg_a_words": 293.6,
+      "avg_q_chars": 352.9,
+      "avg_a_chars": 1663.3,
+      "missing_question": 0,
+      "missing_answer": 0
+    }
+  },
+  "nine_class_dist": {
+    "Explicit": 1052,
+    "Dodging": 706,
+    "Implicit": 488,
+    "General": 386,
+    "Deflection": 381,
+    "Declining to answer": 145,
+    "Claims ignorance": 119,
+    "Clarification": 92,
+    "Partial/half-answer": 79
+  }
+}

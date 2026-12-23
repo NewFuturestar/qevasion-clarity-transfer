@@ -1,0 +1,534 @@
+{
+  "official": {
+    "tag": "official",
+    "dedup": false,
+    "agg_3seeds": {
+      "accuracy": {
+        "mean": 0.5779,
+        "std": 0.0
+      },
+      "macro_p": {
+        "mean": 0.4666,
+        "std": 0.0
+      },
+      "macro_r": {
+        "mean": 0.433,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.4422,
+        "std": 0.0
+      }
+    },
+    "runs": [
+      {
+        "accuracy": 0.5779,
+        "macro_p": 0.4666,
+        "macro_r": 0.433,
+        "macro_f1": 0.4422,
+        "per_class": {
+          "Clear Reply": {
+            "n": 79,
+            "p": 0.3069,
+            "r": 0.3924,
+            "f1": 0.3444
+          },
+          "Ambivalent": {
+            "n": 206,
+            "p": 0.7358,
+            "r": 0.6893,
+            "f1": 0.7118
+          },
+          "Clear Non-Reply": {
+            "n": 23,
+            "p": 0.3571,
+            "r": 0.2174,
+            "f1": 0.2703
+          }
+        },
+        "seed": 42,
+        "n_train": 3448,
+        "n_test": 308,
+        "n_features": 60000
+      },
+      {
+        "accuracy": 0.5779,
+        "macro_p": 0.4666,
+        "macro_r": 0.433,
+        "macro_f1": 0.4422,
+        "per_class": {
+          "Clear Reply": {
+            "n": 79,
+            "p": 0.3069,
+            "r": 0.3924,
+            "f1": 0.3444
+          },
+          "Ambivalent": {
+            "n": 206,
+            "p": 0.7358,
+            "r": 0.6893,
+            "f1": 0.7118
+          },
+          "Clear Non-Reply": {
+            "n": 23,
+            "p": 0.3571,
+            "r": 0.2174,
+            "f1": 0.2703
+          }
+        },
+        "seed": 2024,
+        "n_train": 3448,
+        "n_test": 308,
+        "n_features": 60000
+      },
+      {
+        "accuracy": 0.5779,
+        "macro_p": 0.4666,
+        "macro_r": 0.433,
+        "macro_f1": 0.4422,
+        "per_class": {
+          "Clear Reply": {
+            "n": 79,
+            "p": 0.3069,
+            "r": 0.3924,
+            "f1": 0.3444
+          },
+          "Ambivalent": {
+            "n": 206,
+            "p": 0.7358,
+            "r": 0.6893,
+            "f1": 0.7118
+          },
+          "Clear Non-Reply": {
+            "n": 23,
+            "p": 0.3571,
+            "r": 0.2174,
+            "f1": 0.2703
+          }
+        },
+        "seed": 2025,
+        "n_train": 3448,
+        "n_test": 308,
+        "n_features": 60000
+      }
+    ],
+    "per_class_seed42": {
+      "Clear Reply": {
+        "n": 79,
+        "p": 0.3069,
+        "r": 0.3924,
+        "f1": 0.3444
+      },
+      "Ambivalent": {
+        "n": 206,
+        "p": 0.7358,
+        "r": 0.6893,
+        "f1": 0.7118
+      },
+      "Clear Non-Reply": {
+        "n": 23,
+        "p": 0.3571,
+        "r": 0.2174,
+        "f1": 0.2703
+      }
+    },
+    "confusion_matrix_seed42": [
+      [
+        31,
+        43,
+        5
+      ],
+      [
+        60,
+        142,
+        4
+      ],
+      [
+        10,
+        8,
+        5
+      ]
+    ],
+    "labels_order": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ],
+    "top_features": {
+      "Ambivalent": {
+        "pos": [
+          "of that",
+          "call",
+          "political",
+          "trade",
+          "country",
+          "how",
+          "and",
+          "called",
+          "sep well",
+          "one more",
+          "great",
+          "they were",
+          "if you",
+          "nato",
+          "iran"
+        ],
+        "neg": [
+          "sep no",
+          "don know",
+          "don",
+          "yes",
+          "know",
+          "sep",
+          "question",
+          "sep don",
+          "no not",
+          "sep sure",
+          "soon",
+          "what was",
+          "to you",
+          "answer",
+          "follow up"
+        ]
+      },
+      "Clear Non-Reply": {
+        "pos": [
+          "don know",
+          "don",
+          "sep don",
+          "question",
+          "know",
+          "talk about",
+          "not going",
+          "sep",
+          "to comment",
+          "sep say",
+          "transcript",
+          "the nhs",
+          "nhs",
+          "you talking",
+          "sep sorry"
+        ],
+        "neg": [
+          "yes",
+          "sep yes",
+          "sep no",
+          "more",
+          "did",
+          "no",
+          "we",
+          "they",
+          "people",
+          "and",
+          "quick",
+          "this",
+          "think we",
+          "by",
+          "of the"
+        ]
+      },
+      "Clear Reply": {
+        "pos": [
+          "yes",
+          "sep no",
+          "sep yes",
+          "no",
+          "sep sure",
+          "no not",
+          "quick",
+          "more",
+          "did",
+          "just",
+          "not at",
+          "finish",
+          "sep go",
+          "sep absolutely",
+          "one"
+        ],
+        "neg": [
+          "don know",
+          "sep don",
+          "what",
+          "sep well",
+          "going to",
+          "going",
+          "don want",
+          "not going",
+          "don",
+          "let",
+          "comment on",
+          "wish",
+          "question",
+          "talk about",
+          "sep you"
+        ]
+      }
+    }
+  },
+  "dedup": {
+    "tag": "dedup",
+    "dedup": true,
+    "agg_3seeds": {
+      "accuracy": {
+        "mean": 0.4398,
+        "std": 0.0
+      },
+      "macro_p": {
+        "mean": 0.4654,
+        "std": 0.0
+      },
+      "macro_r": {
+        "mean": 0.4414,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.4216,
+        "std": 0.0
+      }
+    },
+    "runs": [
+      {
+        "accuracy": 0.4398,
+        "macro_p": 0.4654,
+        "macro_r": 0.4414,
+        "macro_f1": 0.4216,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2883,
+            "r": 0.5818,
+            "f1": 0.3855
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6912,
+            "r": 0.3852,
+            "f1": 0.4947
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4167,
+            "r": 0.3571,
+            "f1": 0.3846
+          }
+        },
+        "seed": 42,
+        "n_train": 2062,
+        "n_test": 191,
+        "n_features": 59103
+      },
+      {
+        "accuracy": 0.4398,
+        "macro_p": 0.4654,
+        "macro_r": 0.4414,
+        "macro_f1": 0.4216,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2883,
+            "r": 0.5818,
+            "f1": 0.3855
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6912,
+            "r": 0.3852,
+            "f1": 0.4947
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4167,
+            "r": 0.3571,
+            "f1": 0.3846
+          }
+        },
+        "seed": 2024,
+        "n_train": 2062,
+        "n_test": 191,
+        "n_features": 59103
+      },
+      {
+        "accuracy": 0.4398,
+        "macro_p": 0.4654,
+        "macro_r": 0.4414,
+        "macro_f1": 0.4216,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2883,
+            "r": 0.5818,
+            "f1": 0.3855
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6912,
+            "r": 0.3852,
+            "f1": 0.4947
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4167,
+            "r": 0.3571,
+            "f1": 0.3846
+          }
+        },
+        "seed": 2025,
+        "n_train": 2062,
+        "n_test": 191,
+        "n_features": 59103
+      }
+    ],
+    "per_class_seed42": {
+      "Clear Reply": {
+        "n": 55,
+        "p": 0.2883,
+        "r": 0.5818,
+        "f1": 0.3855
+      },
+      "Ambivalent": {
+        "n": 122,
+        "p": 0.6912,
+        "r": 0.3852,
+        "f1": 0.4947
+      },
+      "Clear Non-Reply": {
+        "n": 14,
+        "p": 0.4167,
+        "r": 0.3571,
+        "f1": 0.3846
+      }
+    },
+    "confusion_matrix_seed42": [
+      [
+        32,
+        19,
+        4
+      ],
+      [
+        72,
+        47,
+        3
+      ],
+      [
+        7,
+        2,
+        5
+      ]
+    ],
+    "labels_order": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ],
+    "top_features": {
+      "Ambivalent": {
+        "pos": [
+          "political",
+          "this",
+          "that you",
+          "let",
+          "they were",
+          "one more",
+          "and",
+          "of",
+          "such",
+          "trade",
+          "made",
+          "people",
+          "nato",
+          "america",
+          "we have"
+        ],
+        "neg": [
+          "sep no",
+          "don know",
+          "yes",
+          "don",
+          "question",
+          "talk about",
+          "know",
+          "sep don",
+          "no",
+          "no not",
+          "sep sure",
+          "what was",
+          "soon",
+          "to you",
+          "sep"
+        ]
+      },
+      "Clear Non-Reply": {
+        "pos": [
+          "don know",
+          "don",
+          "sep don",
+          "talk about",
+          "not going",
+          "know",
+          "sep",
+          "question",
+          "sep say",
+          "to comment",
+          "hear",
+          "sep that",
+          "you talking",
+          "talk",
+          "excuse me"
+        ],
+        "neg": [
+          "yes",
+          "sep yes",
+          "we",
+          "sep no",
+          "this",
+          "no",
+          "did",
+          "by",
+          "more",
+          "and",
+          "people",
+          "they",
+          "said",
+          "way",
+          "has"
+        ]
+      },
+      "Clear Reply": {
+        "pos": [
+          "yes",
+          "sep no",
+          "sep yes",
+          "no",
+          "sep sure",
+          "no not",
+          "did",
+          "quick",
+          "not at",
+          "one",
+          "sure",
+          "more",
+          "am",
+          "we",
+          "the answer"
+        ],
+        "neg": [
+          "don know",
+          "sep don",
+          "what",
+          "sep well",
+          "going to",
+          "not going",
+          "don",
+          "going",
+          "let",
+          "you re",
+          "sep what",
+          "don want",
+          "tell you",
+          "that",
+          "talk about"
+        ]
+      }
+    }
+  }
+}

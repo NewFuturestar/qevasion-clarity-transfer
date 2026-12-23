@@ -1,0 +1,50 @@
+{
+  "train_presidents": [
+    "Barack Obama",
+    "Donald J. Trump",
+    "George W. Bush",
+    "Joseph R. Biden"
+  ],
+  "test_presidents": [
+    "UNKNOWN"
+  ],
+  "test_group_field_missing": true,
+  "train_dup_question": 1387,
+  "train_dup_pair": 1386,
+  "cross_split_identical_pairs": 0,
+  "train_by_president": {
+    "Barack Obama": {
+      "n": 1010,
+      "label_3": {
+        "Ambivalent": 688,
+        "Clear Reply": 226,
+        "Clear Non-Reply": 96
+      }
+    },
+    "Donald J. Trump": {
+      "n": 1325,
+      "label_3": {
+        "Ambivalent": 737,
+        "Clear Reply": 432,
+        "Clear Non-Reply": 156
+      }
+    },
+    "George W. Bush": {
+      "n": 714,
+      "label_3": {
+        "Ambivalent": 407,
+        "Clear Reply": 245,
+        "Clear Non-Reply": 62
+      }
+    },
+    "Joseph R. Biden": {
+      "n": 399,
+      "label_3": {
+        "Ambivalent": 208,
+        "Clear Reply": 149,
+        "Clear Non-Reply": 42
+      }
+    }
+  },
+  "verdict": "跨划分无完全重复样本，但 test 缺总统字段，无法验证总统层面重叠；已在 train 内做留一总统验证以量化同源风险。"
+}

@@ -1,0 +1,163 @@
+{
+  "model": "microsoft/deberta-v3-base",
+  "max_len": 512,
+  "lr": 2e-05,
+  "epochs": 2,
+  "batch": 4,
+  "grad_accum": 4,
+  "dedup": true,
+  "device": "cuda",
+  "agg_3seeds": {
+    "accuracy": {
+      "mean": 0.5606,
+      "std": 0.1371,
+      "values": [
+        0.6494,
+        0.6656,
+        0.3669
+      ]
+    },
+    "macro_p": {
+      "mean": 0.4096,
+      "std": 0.0371,
+      "values": [
+        0.4021,
+        0.4583,
+        0.3684
+      ]
+    },
+    "macro_r": {
+      "mean": 0.3966,
+      "std": 0.0151,
+      "values": [
+        0.3805,
+        0.4168,
+        0.3926
+      ]
+    },
+    "macro_f1": {
+      "mean": 0.3602,
+      "std": 0.021,
+      "values": [
+        0.3621,
+        0.3849,
+        0.3336
+      ]
+    }
+  },
+  "runs": [
+    {
+      "accuracy": 0.6494,
+      "macro_p": 0.4021,
+      "macro_r": 0.3805,
+      "macro_f1": 0.3621,
+      "per_class": {
+        "Clear Reply": {
+          "n": 79,
+          "p": 0.3333,
+          "r": 0.0886,
+          "f1": 0.14
+        },
+        "Ambivalent": {
+          "n": 206,
+          "p": 0.7063,
+          "r": 0.9223,
+          "f1": 0.8
+        },
+        "Clear Non-Reply": {
+          "n": 23,
+          "p": 0.1667,
+          "r": 0.1304,
+          "f1": 0.1463
+        }
+      },
+      "seed": 42,
+      "best_epoch": 1,
+      "best_val_macro_f1": 0.4073,
+      "n_train": 1752,
+      "n_val": 310,
+      "train_seconds": 572.8
+    },
+    {
+      "accuracy": 0.6656,
+      "macro_p": 0.4583,
+      "macro_r": 0.4168,
+      "macro_f1": 0.3849,
+      "per_class": {
+        "Clear Reply": {
+          "n": 79,
+          "p": 0.375,
+          "r": 0.038,
+          "f1": 0.069
+        },
+        "Ambivalent": {
+          "n": 206,
+          "p": 0.7,
+          "r": 0.9515,
+          "f1": 0.8066
+        },
+        "Clear Non-Reply": {
+          "n": 23,
+          "p": 0.3,
+          "r": 0.2609,
+          "f1": 0.2791
+        }
+      },
+      "seed": 2024,
+      "best_epoch": 2,
+      "best_val_macro_f1": 0.3808,
+      "n_train": 1752,
+      "n_val": 310,
+      "train_seconds": 480.5
+    },
+    {
+      "accuracy": 0.3669,
+      "macro_p": 0.3684,
+      "macro_r": 0.3926,
+      "macro_f1": 0.3336,
+      "per_class": {
+        "Clear Reply": {
+          "n": 79,
+          "p": 0.2541,
+          "r": 0.5823,
+          "f1": 0.3538
+        },
+        "Ambivalent": {
+          "n": 206,
+          "p": 0.6452,
+          "r": 0.2913,
+          "f1": 0.4013
+        },
+        "Clear Non-Reply": {
+          "n": 23,
+          "p": 0.2059,
+          "r": 0.3043,
+          "f1": 0.2456
+        }
+      },
+      "seed": 2025,
+      "best_epoch": 2,
+      "best_val_macro_f1": 0.4032,
+      "n_train": 1752,
+      "n_val": 310,
+      "train_seconds": 444.6
+    }
+  ],
+  "per_class_mean": {
+    "Clear Reply": {
+      "p": 0.3208,
+      "r": 0.2363,
+      "f1": 0.1876
+    },
+    "Ambivalent": {
+      "p": 0.6838,
+      "r": 0.7217,
+      "f1": 0.6693
+    },
+    "Clear Non-Reply": {
+      "p": 0.2242,
+      "r": 0.2319,
+      "f1": 0.2237
+    }
+  }
+}

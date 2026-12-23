@@ -1,0 +1,258 @@
+{
+  "field_profile": [
+    {
+      "字段": "uid",
+      "类型": "str",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 3756
+    },
+    {
+      "字段": "split",
+      "类型": "str",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 2
+    },
+    {
+      "字段": "text_a",
+      "类型": "str",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 2252
+    },
+    {
+      "字段": "text_b",
+      "类型": "str",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 2193
+    },
+    {
+      "字段": "label",
+      "类型": "str",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 3
+    },
+    {
+      "字段": "group",
+      "类型": "str",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 5
+    },
+    {
+      "字段": "q_words",
+      "类型": "int64",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 193
+    },
+    {
+      "字段": "a_words",
+      "类型": "int64",
+      "缺失数": 0,
+      "缺失比例": 0.0,
+      "唯一值数": 714
+    },
+    {
+      "字段": "ann1",
+      "类型": "str",
+      "缺失数": 3448,
+      "缺失比例": 0.918,
+      "唯一值数": 9
+    },
+    {
+      "字段": "ann2",
+      "类型": "str",
+      "缺失数": 3448,
+      "缺失比例": 0.918,
+      "唯一值数": 9
+    },
+    {
+      "字段": "ann3",
+      "类型": "str",
+      "缺失数": 3448,
+      "缺失比例": 0.918,
+      "唯一值数": 9
+    }
+  ],
+  "clarity_dist": {
+    "train": {
+      "Clear Reply": 1052,
+      "Ambivalent": 2040,
+      "Clear Non-Reply": 356
+    },
+    "test": {
+      "Clear Reply": 79,
+      "Ambivalent": 206,
+      "Clear Non-Reply": 23
+    }
+  },
+  "nine_class_dist": {
+    "Explicit": 1052,
+    "Dodging": 706,
+    "Implicit": 488,
+    "General": 386,
+    "Deflection": 381,
+    "Declining to answer": 145,
+    "Claims ignorance": 119,
+    "Clarification": 92,
+    "Partial/half-answer": 79
+  },
+  "imbalance": {
+    "train": {
+      "max_min_ratio": 5.73,
+      "majority_share": 0.5916,
+      "entropy_bits": 1.3087,
+      "max_entropy_bits": 1.585
+    },
+    "test": {
+      "max_min_ratio": 8.96,
+      "majority_share": 0.6688,
+      "entropy_bits": 1.1711,
+      "max_entropy_bits": 1.585
+    }
+  },
+  "majority_baseline": {
+    "predict": "Ambivalent",
+    "accuracy": 0.6688,
+    "macro_p": 0.2229,
+    "macro_r": 0.3333,
+    "macro_f1": 0.2672,
+    "note": "3 类中仅 1 类非零，另外两类 P/R/F1 均为 0。"
+  },
+  "length_stats": {
+    "train": {
+      "q_words_mean": 61.5,
+      "q_words_median": 50.0,
+      "q_words_p95": 149.0,
+      "a_words_mean": 293.6,
+      "a_words_median": 207.0,
+      "a_words_p95": 888.3,
+      "a_words_max": 2117,
+      "missing_q": 0,
+      "missing_a": 0
+    },
+    "test": {
+      "q_words_mean": 58.5,
+      "q_words_median": 58.5,
+      "q_words_p95": 114.0,
+      "a_words_mean": 326.3,
+      "a_words_median": 291.5,
+      "a_words_p95": 814.0,
+      "a_words_max": 1309,
+      "missing_q": 0,
+      "missing_a": 0
+    }
+  },
+  "length_by_class": {
+    "Clear Reply": {
+      "n": 1052,
+      "a_words_mean": 272.0,
+      "a_words_median": 194.0,
+      "q_words_mean": 56.2
+    },
+    "Ambivalent": {
+      "n": 2040,
+      "a_words_mean": 331.9,
+      "a_words_median": 243.5,
+      "q_words_mean": 66.1
+    },
+    "Clear Non-Reply": {
+      "n": 356,
+      "a_words_mean": 137.8,
+      "a_words_median": 39.5,
+      "q_words_mean": 50.7
+    }
+  },
+  "by_president": {
+    "Barack Obama": {
+      "n": 1010,
+      "ambivalent_share": 0.6812,
+      "dist": {
+        "Ambivalent": 688,
+        "Clear Reply": 226,
+        "Clear Non-Reply": 96
+      }
+    },
+    "Donald J. Trump": {
+      "n": 1325,
+      "ambivalent_share": 0.5562,
+      "dist": {
+        "Ambivalent": 737,
+        "Clear Reply": 432,
+        "Clear Non-Reply": 156
+      }
+    },
+    "George W. Bush": {
+      "n": 714,
+      "ambivalent_share": 0.57,
+      "dist": {
+        "Ambivalent": 407,
+        "Clear Reply": 245,
+        "Clear Non-Reply": 62
+      }
+    },
+    "Joseph R. Biden": {
+      "n": 399,
+      "ambivalent_share": 0.5213,
+      "dist": {
+        "Ambivalent": 208,
+        "Clear Reply": 149,
+        "Clear Non-Reply": 42
+      }
+    }
+  },
+  "noise_ceiling_train": {
+    "n_rows": 3448,
+    "n_unique_pairs": 2062,
+    "duplicate_rows": 1386,
+    "dup_ratio": 0.402,
+    "conflict_groups": 431,
+    "conflict_ratio_of_groups": 0.209,
+    "groups_3way_conflict": 12,
+    "ceiling_acc_row_level": 0.8619,
+    "ceiling_acc_pair_level": 1.0,
+    "note": "同一问答对存在多标签，等价于不可约标注噪声。行级上限=按众数作答的准确率；对唯一问答对去重后，任何确定性模型理论上可 100% 复现众数标签，故 pair 级上限为 1.0。"
+  },
+  "noise_ceiling_test": {
+    "n_rows": 308,
+    "n_unique_pairs": 191,
+    "duplicate_rows": 117,
+    "dup_ratio": 0.3799,
+    "conflict_groups": 37,
+    "conflict_ratio_of_groups": 0.1937,
+    "groups_3way_conflict": 1,
+    "ceiling_acc_row_level": 0.8734,
+    "ceiling_acc_pair_level": 1.0,
+    "note": "同一问答对存在多标签，等价于不可约标注噪声。行级上限=按众数作答的准确率；对唯一问答对去重后，任何确定性模型理论上可 100% 复现众数标签，故 pair 级上限为 1.0。"
+  },
+  "leakage": {
+    "cross_split_identical_pairs": 0,
+    "test_duplicate_rows": 117,
+    "test_group_field_missing": true,
+    "train_presidents": [
+      "Barack Obama",
+      "Donald J. Trump",
+      "George W. Bush",
+      "Joseph R. Biden"
+    ],
+    "note": "跨划分无完全相同样本；但 train 内部重复率极高，随机划分会把同一问答对分到训练与验证两侧，必须按问答对分组划分或先去重。test 缺总统字段，无法做总统层面重叠检查，改用 train 内留一总统验证近似衡量同源风险。"
+  },
+  "annotator": {
+    "n_with_votes": 308,
+    "n_valid_mapped": 308,
+    "unanimous_rate": 0.7273,
+    "tie_count": 2,
+    "tie_ratio": 0.0065,
+    "agreement_with_final": 0.9935,
+    "note": "三人投票映射到 3 类后，一致率与并列率反映主观任务本身的不确定性；并列（TIE）比例即三人各执一词的样本占比。"
+  },
+  "figures": {
+    "fig1": "E:/workbuddy data/2026-12-08-08-51-15/output/nlp-exp-20261208\\figs\\fig1_label_dist.png",
+    "fig2": "E:/workbuddy data/2026-12-08-08-51-15/output/nlp-exp-20261208\\figs\\fig2_length_dist.png",
+    "fig3": "训练完成后由 s5_eval.py 生成混淆矩阵"
+  }
+}

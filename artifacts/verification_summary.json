@@ -1,0 +1,104 @@
+{
+  "n_test": 191,
+  "test": {
+    "coarse_direct": {
+      "accuracy": 0.4293193717277487,
+      "macro_f1": 0.42696900982615266,
+      "per_class": [
+        {
+          "label": "Clear Reply",
+          "n": 55,
+          "p": 0.2736842105263158,
+          "r": 0.4727272727272727,
+          "f1": 0.3466666666666667
+        },
+        {
+          "label": "Ambivalent",
+          "n": 122,
+          "p": 0.6486486486486487,
+          "r": 0.39344262295081966,
+          "f1": 0.4897959183673469
+        },
+        {
+          "label": "Clear Non-Reply",
+          "n": 14,
+          "p": 0.36363636363636365,
+          "r": 0.5714285714285714,
+          "f1": 0.4444444444444444
+        }
+      ]
+    },
+    "fused_alpha_0.85": {
+      "accuracy": 0.4607329842931937,
+      "macro_f1": 0.4324929971988795,
+      "per_class": [
+        {
+          "label": "Clear Reply",
+          "n": 55,
+          "p": 0.27710843373493976,
+          "r": 0.41818181818181815,
+          "f1": 0.3333333333333333
+        },
+        {
+          "label": "Ambivalent",
+          "n": 122,
+          "p": 0.6590909090909091,
+          "r": 0.47540983606557374,
+          "f1": 0.5523809523809524
+        },
+        {
+          "label": "Clear Non-Reply",
+          "n": 14,
+          "p": 0.35,
+          "r": 0.5,
+          "f1": 0.4117647058823529
+        }
+      ]
+    },
+    "argmax_nine_mapped_diagnostic": {
+      "accuracy": 0.5340314136125655,
+      "macro_f1": 0.48546051320770545,
+      "per_class": [
+        {
+          "label": "Clear Reply",
+          "n": 55,
+          "p": 0.3,
+          "r": 0.2727272727272727,
+          "f1": 0.2857142857142857
+        },
+        {
+          "label": "Ambivalent",
+          "n": 122,
+          "p": 0.6581196581196581,
+          "r": 0.6311475409836066,
+          "f1": 0.6443514644351465
+        },
+        {
+          "label": "Clear Non-Reply",
+          "n": 14,
+          "p": 0.4166666666666667,
+          "r": 0.7142857142857143,
+          "f1": 0.5263157894736842
+        }
+      ]
+    }
+  },
+  "note": "bottom_up uses class-probability mass and equals 0.4917 per hierarchy_recheck.json; mapping only the hard pred_9 argmax is shown here as a diagnostic and is not expected to be identical.",
+  "gain_fused_minus_direct_test": 0.005523987372726857,
+  "paired_bootstrap_delta_macro_f1": {
+    "n_boot": 2000,
+    "seed": 2026,
+    "mean": 0.005919461908096844,
+    "ci95": [
+      -0.03803339012235281,
+      0.04372476979778951
+    ]
+  },
+  "nine_class_oof_macro_f1": 0.2700711768440499,
+  "n_train_oof": 2062,
+  "consistency_checks": {
+    "test_n_pairs_csv_equals_json": true,
+    "direct_macro_f1_matches_json_within_5e-5": true,
+    "fused_macro_f1_matches_json_within_5e-5": true
+  }
+}

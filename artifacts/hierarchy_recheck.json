@@ -1,0 +1,670 @@
+{
+  "method": {
+    "description": "训练集5折分层分组OOF选择α；测试集仅评估一次。每行去重问答对自成一组，分组键唯一。",
+    "model": "PyTorch L-BFGS 多项逻辑回归，class_weight=balanced，C=1.0，max_iter=500，种子42；冻结DeBERTa-v3-base均值池化表示",
+    "alpha_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "selection_set": "deduplicated train (n=2062) OOF",
+    "test_set": "deduplicated official test (n=191)"
+  },
+  "counts": {
+    "train_pairs": 2062,
+    "test_pairs": 191,
+    "train_fine_counts": {
+      "Explicit": 824,
+      "Implicit": 329,
+      "Dodging": 275,
+      "Deflection": 190,
+      "General": 187,
+      "Declining to answer": 89,
+      "Claims ignorance": 78,
+      "Clarification": 56,
+      "Partial/half-answer": 34
+    },
+    "test_coarse_counts": {
+      "Ambivalent": 122,
+      "Clear Reply": 55,
+      "Clear Non-Reply": 14
+    }
+  },
+  "nine_class_cv": {
+    "accuracy": 0.3036,
+    "macro_p": 0.2642,
+    "macro_r": 0.3002,
+    "macro_f1": 0.2701,
+    "per_class": {
+      "Explicit": {
+        "n": 824,
+        "precision": 0.6212,
+        "recall": 0.3265,
+        "f1": 0.428
+      },
+      "Dodging": {
+        "n": 275,
+        "precision": 0.2568,
+        "recall": 0.24,
+        "f1": 0.2481
+      },
+      "Implicit": {
+        "n": 329,
+        "precision": 0.2533,
+        "recall": 0.2948,
+        "f1": 0.2725
+      },
+      "General": {
+        "n": 187,
+        "precision": 0.1922,
+        "recall": 0.262,
+        "f1": 0.2217
+      },
+      "Deflection": {
+        "n": 190,
+        "precision": 0.1524,
+        "recall": 0.2526,
+        "f1": 0.1901
+      },
+      "Partial/half-answer": {
+        "n": 34,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Declining to answer": {
+        "n": 89,
+        "precision": 0.25,
+        "recall": 0.3483,
+        "f1": 0.2911
+      },
+      "Claims ignorance": {
+        "n": 78,
+        "precision": 0.3008,
+        "recall": 0.5128,
+        "f1": 0.3791
+      },
+      "Clarification": {
+        "n": 56,
+        "precision": 0.3514,
+        "recall": 0.4643,
+        "f1": 0.4
+      }
+    },
+    "confusion_matrix": [
+      [
+        269,
+        84,
+        154,
+        98,
+        111,
+        34,
+        30,
+        32,
+        12
+      ],
+      [
+        40,
+        66,
+        39,
+        31,
+        41,
+        10,
+        20,
+        10,
+        18
+      ],
+      [
+        61,
+        27,
+        97,
+        35,
+        49,
+        17,
+        16,
+        24,
+        3
+      ],
+      [
+        25,
+        17,
+        32,
+        49,
+        40,
+        8,
+        7,
+        5,
+        4
+      ],
+      [
+        25,
+        27,
+        37,
+        23,
+        48,
+        14,
+        8,
+        7,
+        1
+      ],
+      [
+        3,
+        2,
+        7,
+        7,
+        9,
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        4,
+        12,
+        9,
+        4,
+        10,
+        3,
+        31,
+        9,
+        7
+      ],
+      [
+        5,
+        10,
+        4,
+        6,
+        5,
+        0,
+        6,
+        40,
+        2
+      ],
+      [
+        1,
+        12,
+        4,
+        2,
+        2,
+        2,
+        4,
+        3,
+        26
+      ]
+    ],
+    "labels": [
+      "Explicit",
+      "Dodging",
+      "Implicit",
+      "General",
+      "Deflection",
+      "Partial/half-answer",
+      "Declining to answer",
+      "Claims ignorance",
+      "Clarification"
+    ]
+  },
+  "oof_coarse_direct": {
+    "accuracy": 0.5325,
+    "macro_p": 0.501,
+    "macro_r": 0.5425,
+    "macro_f1": 0.515,
+    "per_class": {
+      "Clear Reply": {
+        "n": 824,
+        "precision": 0.5337,
+        "recall": 0.5388,
+        "f1": 0.5362
+      },
+      "Ambivalent": {
+        "n": 1015,
+        "precision": 0.5869,
+        "recall": 0.5192,
+        "f1": 0.551
+      },
+      "Clear Non-Reply": {
+        "n": 223,
+        "precision": 0.3825,
+        "recall": 0.5695,
+        "f1": 0.4577
+      }
+    },
+    "confusion_matrix": [
+      [
+        444,
+        306,
+        74
+      ],
+      [
+        357,
+        527,
+        131
+      ],
+      [
+        31,
+        65,
+        127
+      ]
+    ],
+    "labels": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ]
+  },
+  "oof_alpha_curve": [
+    {
+      "alpha": 0.0,
+      "accuracy": 0.5393,
+      "macro_f1": 0.4565
+    },
+    {
+      "alpha": 0.05,
+      "accuracy": 0.5417,
+      "macro_f1": 0.4607
+    },
+    {
+      "alpha": 0.1,
+      "accuracy": 0.547,
+      "macro_f1": 0.47
+    },
+    {
+      "alpha": 0.15,
+      "accuracy": 0.5509,
+      "macro_f1": 0.4785
+    },
+    {
+      "alpha": 0.2,
+      "accuracy": 0.5558,
+      "macro_f1": 0.4872
+    },
+    {
+      "alpha": 0.25,
+      "accuracy": 0.5577,
+      "macro_f1": 0.4938
+    },
+    {
+      "alpha": 0.3,
+      "accuracy": 0.5582,
+      "macro_f1": 0.497
+    },
+    {
+      "alpha": 0.35,
+      "accuracy": 0.5582,
+      "macro_f1": 0.5004
+    },
+    {
+      "alpha": 0.4,
+      "accuracy": 0.5592,
+      "macro_f1": 0.5065
+    },
+    {
+      "alpha": 0.45,
+      "accuracy": 0.5567,
+      "macro_f1": 0.5066
+    },
+    {
+      "alpha": 0.5,
+      "accuracy": 0.5558,
+      "macro_f1": 0.5091
+    },
+    {
+      "alpha": 0.55,
+      "accuracy": 0.5519,
+      "macro_f1": 0.5079
+    },
+    {
+      "alpha": 0.6,
+      "accuracy": 0.5524,
+      "macro_f1": 0.5102
+    },
+    {
+      "alpha": 0.65,
+      "accuracy": 0.5504,
+      "macro_f1": 0.5107
+    },
+    {
+      "alpha": 0.7,
+      "accuracy": 0.5504,
+      "macro_f1": 0.5149
+    },
+    {
+      "alpha": 0.75,
+      "accuracy": 0.549,
+      "macro_f1": 0.5174
+    },
+    {
+      "alpha": 0.8,
+      "accuracy": 0.5485,
+      "macro_f1": 0.5186
+    },
+    {
+      "alpha": 0.85,
+      "accuracy": 0.547,
+      "macro_f1": 0.5215
+    },
+    {
+      "alpha": 0.9,
+      "accuracy": 0.5407,
+      "macro_f1": 0.5176
+    },
+    {
+      "alpha": 0.95,
+      "accuracy": 0.5354,
+      "macro_f1": 0.5151
+    },
+    {
+      "alpha": 1.0,
+      "accuracy": 0.5325,
+      "macro_f1": 0.515
+    }
+  ],
+  "selected_alpha_oof": 0.85,
+  "test_coarse_direct": {
+    "accuracy": 0.4293,
+    "macro_p": 0.4287,
+    "macro_r": 0.4792,
+    "macro_f1": 0.427,
+    "per_class": {
+      "Clear Reply": {
+        "n": 55,
+        "precision": 0.2737,
+        "recall": 0.4727,
+        "f1": 0.3467
+      },
+      "Ambivalent": {
+        "n": 122,
+        "precision": 0.6486,
+        "recall": 0.3934,
+        "f1": 0.4898
+      },
+      "Clear Non-Reply": {
+        "n": 14,
+        "precision": 0.3636,
+        "recall": 0.5714,
+        "f1": 0.4444
+      }
+    },
+    "confusion_matrix": [
+      [
+        26,
+        24,
+        5
+      ],
+      [
+        65,
+        48,
+        9
+      ],
+      [
+        4,
+        2,
+        8
+      ]
+    ],
+    "labels": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ]
+  },
+  "test_bottom_up": {
+    "accuracy": 0.6387,
+    "macro_p": 0.5292,
+    "macro_r": 0.5397,
+    "macro_f1": 0.4917,
+    "per_class": {
+      "Clear Reply": {
+        "n": 55,
+        "precision": 0.4167,
+        "recall": 0.0909,
+        "f1": 0.1493
+      },
+      "Ambivalent": {
+        "n": 122,
+        "precision": 0.6708,
+        "recall": 0.8852,
+        "f1": 0.7633
+      },
+      "Clear Non-Reply": {
+        "n": 14,
+        "precision": 0.5,
+        "recall": 0.6429,
+        "f1": 0.5625
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        48,
+        2
+      ],
+      [
+        7,
+        108,
+        7
+      ],
+      [
+        0,
+        5,
+        9
+      ]
+    ],
+    "labels": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ]
+  },
+  "test_fused_selected": {
+    "accuracy": 0.4607,
+    "macro_p": 0.4287,
+    "macro_r": 0.4645,
+    "macro_f1": 0.4325,
+    "per_class": {
+      "Clear Reply": {
+        "n": 55,
+        "precision": 0.2771,
+        "recall": 0.4182,
+        "f1": 0.3333
+      },
+      "Ambivalent": {
+        "n": 122,
+        "precision": 0.6591,
+        "recall": 0.4754,
+        "f1": 0.5524
+      },
+      "Clear Non-Reply": {
+        "n": 14,
+        "precision": 0.35,
+        "recall": 0.5,
+        "f1": 0.4118
+      }
+    },
+    "confusion_matrix": [
+      [
+        23,
+        27,
+        5
+      ],
+      [
+        56,
+        58,
+        8
+      ],
+      [
+        4,
+        3,
+        7
+      ]
+    ],
+    "labels": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ]
+  },
+  "test_alpha_curve_diagnostic_only": [
+    {
+      "alpha": 0.0,
+      "accuracy": 0.6387,
+      "macro_f1": 0.4917
+    },
+    {
+      "alpha": 0.05,
+      "accuracy": 0.6387,
+      "macro_f1": 0.4869
+    },
+    {
+      "alpha": 0.1,
+      "accuracy": 0.6335,
+      "macro_f1": 0.4847
+    },
+    {
+      "alpha": 0.15,
+      "accuracy": 0.6335,
+      "macro_f1": 0.4847
+    },
+    {
+      "alpha": 0.2,
+      "accuracy": 0.6283,
+      "macro_f1": 0.497
+    },
+    {
+      "alpha": 0.25,
+      "accuracy": 0.6178,
+      "macro_f1": 0.4878
+    },
+    {
+      "alpha": 0.3,
+      "accuracy": 0.6178,
+      "macro_f1": 0.4987
+    },
+    {
+      "alpha": 0.35,
+      "accuracy": 0.6021,
+      "macro_f1": 0.4914
+    },
+    {
+      "alpha": 0.4,
+      "accuracy": 0.5812,
+      "macro_f1": 0.4819
+    },
+    {
+      "alpha": 0.45,
+      "accuracy": 0.5707,
+      "macro_f1": 0.4699
+    },
+    {
+      "alpha": 0.5,
+      "accuracy": 0.5654,
+      "macro_f1": 0.4723
+    },
+    {
+      "alpha": 0.55,
+      "accuracy": 0.5602,
+      "macro_f1": 0.4742
+    },
+    {
+      "alpha": 0.6,
+      "accuracy": 0.5602,
+      "macro_f1": 0.4785
+    },
+    {
+      "alpha": 0.65,
+      "accuracy": 0.5288,
+      "macro_f1": 0.47
+    },
+    {
+      "alpha": 0.7,
+      "accuracy": 0.5026,
+      "macro_f1": 0.4626
+    },
+    {
+      "alpha": 0.75,
+      "accuracy": 0.4869,
+      "macro_f1": 0.4579
+    },
+    {
+      "alpha": 0.8,
+      "accuracy": 0.4712,
+      "macro_f1": 0.4475
+    },
+    {
+      "alpha": 0.85,
+      "accuracy": 0.4607,
+      "macro_f1": 0.4325
+    },
+    {
+      "alpha": 0.9,
+      "accuracy": 0.4503,
+      "macro_f1": 0.4279
+    },
+    {
+      "alpha": 0.95,
+      "accuracy": 0.4346,
+      "macro_f1": 0.4184
+    },
+    {
+      "alpha": 1.0,
+      "accuracy": 0.4293,
+      "macro_f1": 0.427
+    }
+  ],
+  "test_oracle_best_diagnostic_only": {
+    "alpha": 0.3,
+    "macro_f1": 0.4987,
+    "warning": "仅作事后诊断，不能作为模型选择结果或主报告数字"
+  },
+  "gain_fused_minus_direct_test": 0.0055,
+  "paired_bootstrap_delta_macro_f1": {
+    "mean": 0.0056,
+    "ci95": [
+      -0.0386,
+      0.0421
+    ],
+    "n_boot": 2000,
+    "seed": 2026
+  },
+  "hierarchy_label_structure": {
+    "nmi_true_coarse_vs_true_fine": 0.6961,
+    "ari_true_coarse_vs_true_fine": 0.5801,
+    "note": "细类到粗类为确定性多对一映射：训练集去重后 2062 对的映射纯度=100%（每个细类的全部样本只落到一个粗类）。NMI/ARI 对不等势的嵌套划分并不等于 1，因此仅列作描述量，不把“高互信息”当作模型或层级有效性的证据；关键是标签定义上的包含关系。",
+    "purity_fine_to_coarse_train": 1.0
+  },
+  "prediction_level": {
+    "nmi_true_coarse_vs_pred_fine_test": 0.0749,
+    "ari_true_coarse_vs_pred_fine_test": 0.0389,
+    "note": "预测级指标刻画细层预测与粗层真值的对应程度，不等同于标签层级本身的一致性。"
+  },
+  "mapping": {
+    "Explicit": "Clear Reply",
+    "Dodging": "Ambivalent",
+    "Implicit": "Ambivalent",
+    "General": "Ambivalent",
+    "Deflection": "Ambivalent",
+    "Partial/half-answer": "Ambivalent",
+    "Declining to answer": "Clear Non-Reply",
+    "Claims ignorance": "Clear Non-Reply",
+    "Clarification": "Clear Non-Reply"
+  },
+  "elapsed_seconds": 25.9
+}

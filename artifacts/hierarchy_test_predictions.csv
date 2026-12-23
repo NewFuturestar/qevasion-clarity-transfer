@@ -1,0 +1,192 @@
+uid,label_3,pred_direct,pred_fused,pred_9
+test-0,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-1,Ambivalent,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-2,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-3,Ambivalent,Ambivalent,Ambivalent,General
+test-4,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-5,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-6,Ambivalent,Clear Reply,Clear Reply,General
+test-7,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-8,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-9,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-10,Ambivalent,Ambivalent,Ambivalent,Deflection
+test-11,Clear Reply,Clear Reply,Clear Reply,General
+test-12,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-13,Clear Reply,Clear Reply,Ambivalent,Implicit
+test-14,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-15,Clear Reply,Clear Reply,Ambivalent,Implicit
+test-16,Ambivalent,Clear Non-Reply,Clear Non-Reply,Declining to answer
+test-17,Ambivalent,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-18,Ambivalent,Ambivalent,Ambivalent,Deflection
+test-19,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-20,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-21,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-22,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-23,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-24,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-25,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-26,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-28,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-29,Clear Non-Reply,Clear Reply,Clear Reply,Deflection
+test-30,Clear Reply,Ambivalent,Ambivalent,Dodging
+test-31,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-32,Clear Non-Reply,Ambivalent,Ambivalent,General
+test-33,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-34,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-35,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-36,Clear Reply,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-37,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-38,Ambivalent,Clear Reply,Ambivalent,Implicit
+test-39,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-40,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-43,Ambivalent,Ambivalent,Ambivalent,Declining to answer
+test-44,Ambivalent,Clear Reply,Clear Reply,General
+test-45,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-46,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-47,Ambivalent,Clear Reply,Ambivalent,General
+test-48,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-49,Clear Non-Reply,Clear Non-Reply,Ambivalent,Implicit
+test-50,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-51,Clear Reply,Ambivalent,Ambivalent,Dodging
+test-52,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-54,Clear Reply,Ambivalent,Ambivalent,General
+test-55,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-56,Clear Non-Reply,Clear Reply,Clear Reply,Explicit
+test-58,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-60,Clear Reply,Ambivalent,Ambivalent,Dodging
+test-61,Clear Reply,Clear Reply,Clear Reply,Dodging
+test-62,Ambivalent,Clear Reply,Ambivalent,Implicit
+test-63,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-64,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-66,Clear Reply,Ambivalent,Ambivalent,General
+test-67,Clear Reply,Ambivalent,Ambivalent,General
+test-68,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-70,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-71,Clear Non-Reply,Ambivalent,Ambivalent,Claims ignorance
+test-72,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clarification
+test-74,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-75,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-77,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-78,Ambivalent,Clear Reply,Ambivalent,Implicit
+test-79,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-80,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-81,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-82,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-84,Clear Non-Reply,Clear Reply,Clear Reply,Claims ignorance
+test-85,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-86,Ambivalent,Clear Reply,Clear Reply,General
+test-87,Clear Reply,Ambivalent,Ambivalent,Dodging
+test-88,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-89,Clear Reply,Clear Reply,Clear Reply,Implicit
+test-90,Clear Reply,Ambivalent,Ambivalent,Deflection
+test-91,Ambivalent,Ambivalent,Ambivalent,General
+test-92,Ambivalent,Ambivalent,Ambivalent,Explicit
+test-93,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-94,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-96,Ambivalent,Clear Reply,Clear Reply,General
+test-97,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-99,Ambivalent,Ambivalent,Ambivalent,Clarification
+test-101,Clear Reply,Clear Reply,Clear Reply,Implicit
+test-102,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-109,Ambivalent,Clear Reply,Clear Reply,General
+test-110,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-111,Ambivalent,Ambivalent,Ambivalent,Deflection
+test-112,Ambivalent,Clear Non-Reply,Clear Non-Reply,Deflection
+test-114,Ambivalent,Ambivalent,Ambivalent,Deflection
+test-115,Ambivalent,Ambivalent,Ambivalent,General
+test-119,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-122,Clear Reply,Clear Reply,Clear Reply,Implicit
+test-124,Clear Reply,Clear Reply,Clear Reply,Implicit
+test-125,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-127,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-128,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-129,Ambivalent,Clear Reply,Ambivalent,Implicit
+test-131,Ambivalent,Ambivalent,Ambivalent,General
+test-132,Ambivalent,Clear Non-Reply,Clear Non-Reply,Declining to answer
+test-133,Clear Reply,Clear Reply,Clear Reply,Implicit
+test-134,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-135,Ambivalent,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-136,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-137,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-141,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-142,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-144,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-145,Clear Reply,Clear Non-Reply,Clear Non-Reply,Deflection
+test-147,Clear Reply,Clear Non-Reply,Clear Non-Reply,Explicit
+test-149,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-150,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clarification
+test-151,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-152,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-154,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-156,Ambivalent,Clear Non-Reply,Ambivalent,Dodging
+test-158,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-159,Ambivalent,Ambivalent,Ambivalent,Declining to answer
+test-160,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-163,Clear Reply,Ambivalent,Ambivalent,Implicit
+test-164,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-165,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-166,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-167,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clarification
+test-168,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-174,Clear Reply,Clear Reply,Clear Reply,General
+test-175,Ambivalent,Ambivalent,Ambivalent,General
+test-176,Ambivalent,Ambivalent,Ambivalent,General
+test-177,Ambivalent,Ambivalent,Ambivalent,General
+test-178,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-179,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-182,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-184,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-185,Ambivalent,Ambivalent,Ambivalent,Claims ignorance
+test-186,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Declining to answer
+test-187,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-189,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-190,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-194,Ambivalent,Clear Reply,Clear Reply,General
+test-195,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-196,Ambivalent,Ambivalent,Ambivalent,General
+test-197,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-207,Ambivalent,Clear Reply,Clear Reply,General
+test-209,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-212,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-213,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-214,Ambivalent,Ambivalent,Ambivalent,Partial/half-answer
+test-217,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-218,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-220,Ambivalent,Clear Reply,Ambivalent,Dodging
+test-224,Clear Reply,Ambivalent,Ambivalent,Dodging
+test-226,Ambivalent,Clear Non-Reply,Clear Non-Reply,Claims ignorance
+test-233,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-237,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clarification
+test-239,Clear Reply,Ambivalent,Ambivalent,Deflection
+test-241,Ambivalent,Ambivalent,Ambivalent,General
+test-242,Clear Reply,Clear Reply,Ambivalent,General
+test-247,Clear Reply,Ambivalent,Ambivalent,Dodging
+test-248,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-249,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-253,Ambivalent,Ambivalent,Ambivalent,General
+test-255,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-257,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-258,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Declining to answer
+test-259,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-260,Clear Reply,Clear Non-Reply,Clear Non-Reply,Declining to answer
+test-261,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-265,Clear Non-Reply,Clear Reply,Clear Reply,Claims ignorance
+test-267,Clear Reply,Ambivalent,Ambivalent,Partial/half-answer
+test-268,Clear Reply,Clear Reply,Clear Reply,Implicit
+test-270,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-272,Ambivalent,Ambivalent,Ambivalent,Dodging
+test-273,Ambivalent,Clear Reply,Ambivalent,Implicit
+test-275,Ambivalent,Clear Reply,Clear Reply,Implicit
+test-278,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-281,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-282,Clear Reply,Clear Reply,Clear Reply,Explicit
+test-287,Ambivalent,Clear Reply,Clear Reply,Explicit
+test-289,Ambivalent,Clear Reply,Ambivalent,General
+test-291,Clear Reply,Ambivalent,Ambivalent,Deflection
+test-296,Ambivalent,Ambivalent,Ambivalent,Explicit
+test-298,Clear Reply,Ambivalent,Ambivalent,Partial/half-answer
+test-300,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clarification
+test-301,Ambivalent,Ambivalent,Ambivalent,Implicit
+test-304,Ambivalent,Clear Reply,Ambivalent,Implicit
+test-306,Ambivalent,Clear Reply,Clear Reply,Deflection
+test-307,Clear Reply,Ambivalent,Ambivalent,Dodging

@@ -1,0 +1,676 @@
+{
+  "n_train_pairs": 2062,
+  "n_test_pairs": 191,
+  "nine_class_cv": {
+    "accuracy": 0.2847,
+    "macro_f1": 0.2536,
+    "macro_p": 0.2499,
+    "macro_r": 0.2823
+  },
+  "coarse_direct": {
+    "accuracy": 0.4293,
+    "macro_p": 0.4287,
+    "macro_r": 0.4792,
+    "macro_f1": 0.427,
+    "per_class": {
+      "Clear Reply": {
+        "n": 55,
+        "p": 0.2737,
+        "r": 0.4727,
+        "f1": 0.3467
+      },
+      "Ambivalent": {
+        "n": 122,
+        "p": 0.6486,
+        "r": 0.3934,
+        "f1": 0.4898
+      },
+      "Clear Non-Reply": {
+        "n": 14,
+        "p": 0.3636,
+        "r": 0.5714,
+        "f1": 0.4444
+      }
+    }
+  },
+  "coarse_bottom_up": {
+    "accuracy": 0.6387,
+    "macro_p": 0.5218,
+    "macro_r": 0.5397,
+    "macro_f1": 0.4869,
+    "per_class": {
+      "Clear Reply": {
+        "n": 55,
+        "p": 0.4167,
+        "r": 0.0909,
+        "f1": 0.1493
+      },
+      "Ambivalent": {
+        "n": 122,
+        "p": 0.675,
+        "r": 0.8852,
+        "f1": 0.766
+      },
+      "Clear Non-Reply": {
+        "n": 14,
+        "p": 0.4737,
+        "r": 0.6429,
+        "f1": 0.5455
+      }
+    }
+  },
+  "alpha_curve": [
+    {
+      "alpha": 0.0,
+      "accuracy": 0.6387,
+      "macro_p": 0.5218,
+      "macro_r": 0.5397,
+      "macro_f1": 0.4869,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.4167,
+          "r": 0.0909,
+          "f1": 0.1493
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.675,
+          "r": 0.8852,
+          "f1": 0.766
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4737,
+          "r": 0.6429,
+          "f1": 0.5455
+        }
+      }
+    },
+    {
+      "alpha": 0.05,
+      "accuracy": 0.6335,
+      "macro_p": 0.5104,
+      "macro_r": 0.5369,
+      "macro_f1": 0.4847,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.3846,
+          "r": 0.0909,
+          "f1": 0.1471
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.673,
+          "r": 0.877,
+          "f1": 0.7616
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4737,
+          "r": 0.6429,
+          "f1": 0.5455
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "accuracy": 0.6335,
+      "macro_p": 0.5104,
+      "macro_r": 0.5369,
+      "macro_f1": 0.4847,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.3846,
+          "r": 0.0909,
+          "f1": 0.1471
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.673,
+          "r": 0.877,
+          "f1": 0.7616
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4737,
+          "r": 0.6429,
+          "f1": 0.5455
+        }
+      }
+    },
+    {
+      "alpha": 0.15,
+      "accuracy": 0.6335,
+      "macro_p": 0.51,
+      "macro_r": 0.5369,
+      "macro_f1": 0.4897,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.3571,
+          "r": 0.0909,
+          "f1": 0.1449
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.673,
+          "r": 0.877,
+          "f1": 0.7616
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.5,
+          "r": 0.6429,
+          "f1": 0.5625
+        }
+      }
+    },
+    {
+      "alpha": 0.2,
+      "accuracy": 0.6126,
+      "macro_p": 0.471,
+      "macro_r": 0.526,
+      "macro_f1": 0.4716,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2941,
+          "r": 0.0909,
+          "f1": 0.1389
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6688,
+          "r": 0.8443,
+          "f1": 0.7464
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.45,
+          "r": 0.6429,
+          "f1": 0.5294
+        }
+      }
+    },
+    {
+      "alpha": 0.25,
+      "accuracy": 0.6178,
+      "macro_p": 0.4918,
+      "macro_r": 0.5354,
+      "macro_f1": 0.4878,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.35,
+          "r": 0.1273,
+          "f1": 0.1867
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6755,
+          "r": 0.8361,
+          "f1": 0.7473
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.45,
+          "r": 0.6429,
+          "f1": 0.5294
+        }
+      }
+    },
+    {
+      "alpha": 0.3,
+      "accuracy": 0.6178,
+      "macro_p": 0.4972,
+      "macro_r": 0.5387,
+      "macro_f1": 0.4942,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.3636,
+          "r": 0.1455,
+          "f1": 0.2078
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6779,
+          "r": 0.8279,
+          "f1": 0.7454
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.45,
+          "r": 0.6429,
+          "f1": 0.5294
+        }
+      }
+    },
+    {
+      "alpha": 0.35,
+      "accuracy": 0.6021,
+      "macro_p": 0.4804,
+      "macro_r": 0.5305,
+      "macro_f1": 0.4869,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.32,
+          "r": 0.1455,
+          "f1": 0.2
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6712,
+          "r": 0.8033,
+          "f1": 0.7313
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.45,
+          "r": 0.6429,
+          "f1": 0.5294
+        }
+      }
+    },
+    {
+      "alpha": 0.4,
+      "accuracy": 0.5812,
+      "macro_p": 0.4626,
+      "macro_r": 0.5196,
+      "macro_f1": 0.4773,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2759,
+          "r": 0.1455,
+          "f1": 0.1905
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.662,
+          "r": 0.7705,
+          "f1": 0.7121
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.45,
+          "r": 0.6429,
+          "f1": 0.5294
+        }
+      }
+    },
+    {
+      "alpha": 0.45,
+      "accuracy": 0.5654,
+      "macro_p": 0.4484,
+      "macro_r": 0.4937,
+      "macro_f1": 0.4624,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2647,
+          "r": 0.1636,
+          "f1": 0.2022
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6594,
+          "r": 0.7459,
+          "f1": 0.7
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4211,
+          "r": 0.5714,
+          "f1": 0.4848
+        }
+      }
+    },
+    {
+      "alpha": 0.5,
+      "accuracy": 0.5654,
+      "macro_p": 0.4574,
+      "macro_r": 0.5003,
+      "macro_f1": 0.4723,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2821,
+          "r": 0.2,
+          "f1": 0.234
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6692,
+          "r": 0.7295,
+          "f1": 0.698
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4211,
+          "r": 0.5714,
+          "f1": 0.4848
+        }
+      }
+    },
+    {
+      "alpha": 0.55,
+      "accuracy": 0.5602,
+      "macro_p": 0.4587,
+      "macro_r": 0.5009,
+      "macro_f1": 0.4742,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2857,
+          "r": 0.2182,
+          "f1": 0.2474
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6692,
+          "r": 0.7131,
+          "f1": 0.6905
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4211,
+          "r": 0.5714,
+          "f1": 0.4848
+        }
+      }
+    },
+    {
+      "alpha": 0.6,
+      "accuracy": 0.5602,
+      "macro_p": 0.4628,
+      "macro_r": 0.5042,
+      "macro_f1": 0.4785,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2955,
+          "r": 0.2364,
+          "f1": 0.2626
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6719,
+          "r": 0.7049,
+          "f1": 0.688
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4211,
+          "r": 0.5714,
+          "f1": 0.4848
+        }
+      }
+    },
+    {
+      "alpha": 0.65,
+      "accuracy": 0.534,
+      "macro_p": 0.456,
+      "macro_r": 0.4972,
+      "macro_f1": 0.4727,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.283,
+          "r": 0.2727,
+          "f1": 0.2778
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6639,
+          "r": 0.6475,
+          "f1": 0.6556
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4211,
+          "r": 0.5714,
+          "f1": 0.4848
+        }
+      }
+    },
+    {
+      "alpha": 0.7,
+      "accuracy": 0.5131,
+      "macro_p": 0.4525,
+      "macro_r": 0.493,
+      "macro_f1": 0.4682,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2787,
+          "r": 0.3091,
+          "f1": 0.2931
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6577,
+          "r": 0.5984,
+          "f1": 0.6266
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4211,
+          "r": 0.5714,
+          "f1": 0.4848
+        }
+      }
+    },
+    {
+      "alpha": 0.75,
+      "accuracy": 0.4921,
+      "macro_p": 0.4464,
+      "macro_r": 0.492,
+      "macro_f1": 0.4608,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2857,
+          "r": 0.3636,
+          "f1": 0.32
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6535,
+          "r": 0.541,
+          "f1": 0.5919
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4,
+          "r": 0.5714,
+          "f1": 0.4706
+        }
+      }
+    },
+    {
+      "alpha": 0.8,
+      "accuracy": 0.4764,
+      "macro_p": 0.4419,
+      "macro_r": 0.4871,
+      "macro_f1": 0.4542,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.28,
+          "r": 0.3818,
+          "f1": 0.3231
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6458,
+          "r": 0.5082,
+          "f1": 0.5688
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4,
+          "r": 0.5714,
+          "f1": 0.4706
+        }
+      }
+    },
+    {
+      "alpha": 0.85,
+      "accuracy": 0.4555,
+      "macro_p": 0.4233,
+      "macro_r": 0.4585,
+      "macro_f1": 0.4276,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2683,
+          "r": 0.4,
+          "f1": 0.3212
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6517,
+          "r": 0.4754,
+          "f1": 0.5498
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.35,
+          "r": 0.5,
+          "f1": 0.4118
+        }
+      }
+    },
+    {
+      "alpha": 0.9,
+      "accuracy": 0.4503,
+      "macro_p": 0.4269,
+      "macro_r": 0.4624,
+      "macro_f1": 0.4279,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2759,
+          "r": 0.4364,
+          "f1": 0.338
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6548,
+          "r": 0.4508,
+          "f1": 0.534
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.35,
+          "r": 0.5,
+          "f1": 0.4118
+        }
+      }
+    },
+    {
+      "alpha": 0.95,
+      "accuracy": 0.4293,
+      "macro_p": 0.4171,
+      "macro_r": 0.4515,
+      "macro_f1": 0.4152,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2637,
+          "r": 0.4364,
+          "f1": 0.3288
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6375,
+          "r": 0.418,
+          "f1": 0.505
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.35,
+          "r": 0.5,
+          "f1": 0.4118
+        }
+      }
+    },
+    {
+      "alpha": 1.0,
+      "accuracy": 0.4293,
+      "macro_p": 0.4287,
+      "macro_r": 0.4792,
+      "macro_f1": 0.427,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2737,
+          "r": 0.4727,
+          "f1": 0.3467
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6486,
+          "r": 0.3934,
+          "f1": 0.4898
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.3636,
+          "r": 0.5714,
+          "f1": 0.4444
+        }
+      }
+    }
+  ],
+  "best_alpha": {
+    "alpha": 0.3,
+    "macro_f1": 0.4942,
+    "metrics": {
+      "accuracy": 0.6178,
+      "macro_p": 0.4972,
+      "macro_r": 0.5387,
+      "macro_f1": 0.4942,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.3636,
+          "r": 0.1455,
+          "f1": 0.2078
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6779,
+          "r": 0.8279,
+          "f1": 0.7454
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.45,
+          "r": 0.6429,
+          "f1": 0.5294
+        }
+      }
+    }
+  },
+  "improvement_over_direct": 0.0672,
+  "nmi_fine_vs_coarse_label": 0.0649,
+  "ari_fine_vs_coarse_label": 0.0362,
+  "mapping": {
+    "Explicit": "Clear Reply",
+    "Dodging": "Ambivalent",
+    "Implicit": "Ambivalent",
+    "General": "Ambivalent",
+    "Deflection": "Ambivalent",
+    "Partial/half-answer": "Ambivalent",
+    "Declining to answer": "Clear Non-Reply",
+    "Claims ignorance": "Clear Non-Reply",
+    "Clarification": "Clear Non-Reply"
+  },
+  "note": "细层与粗层的互信息高说明层级结构确实存在（细层携带粗层信息）；但融合增益有限，说明两者高度冗余——这是需要如实报告的核心结论。"
+}

@@ -1,0 +1,12 @@
+﻿字段,类型,缺失数,缺失比例,唯一值数
+uid,str,0,0.0,3756
+split,str,0,0.0,2
+text_a,str,0,0.0,2252
+text_b,str,0,0.0,2193
+label,str,0,0.0,3
+group,str,0,0.0,5
+q_words,int64,0,0.0,193
+a_words,int64,0,0.0,714
+ann1,str,3448,0.918,9
+ann2,str,3448,0.918,9
+ann3,str,3448,0.918,9

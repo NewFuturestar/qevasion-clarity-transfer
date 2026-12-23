@@ -1,0 +1,92 @@
+dedup pairs 2062
+label dist:
+ label
+Ambivalent         1081
+Clear Reply         789
+Clear Non-Reply     192
+Name: count, dtype: int64
+train 1752 val 310
+train label dist:
+ label
+Ambivalent         905
+Clear Reply        689
+Clear Non-Reply    158
+Name: count, dtype: int64
+val label dist:
+ label
+Ambivalent         176
+Clear Reply        100
+Clear Non-Reply     34
+Name: count, dtype: int64
+
+--- one batch ---
+input_ids (4, 512) sum_per_row [1052341, 929035, 582313, 781506] torch.int64
+token_type_ids (4, 512) sum_per_row [373, 357, 221, 424] torch.int64
+attention_mask (4, 512) sum_per_row [512, 512, 268, 469] torch.int64
+labels [1, 1, 0, 1] torch.int64
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3535.71it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+param dtype torch.float32
+class weights [0.8476052  0.64530385 3.6962025 ] counts [689 905 158]
+You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+WARNING:huggingface_hub.utils._http:You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+step   0 loss=1.0021 logits_absmax=0.223 pred=[0, 0, 0, 0] true=[1, 0, 0, 1]
+step   1 loss=1.0240 logits_absmax=0.236 pred=[0, 0, 0, 0] true=[0, 0, 1, 1]
+step   2 loss=1.0580 logits_absmax=0.175 pred=[0, 0, 1, 0] true=[0, 1, 0, 1]
+  [opt] step 3 grad_norm=3.0217 bad_params=0 []
+  [opt] after clip grad_absmax=9.8668e-02
+step   3 loss=0.9956 logits_absmax=0.247 pred=[0, 0, 0, 0] true=[1, 0, 0, 1]
+step   4 loss=1.0430 logits_absmax=0.219 pred=[0, 0, 0, 1] true=[1, 0, 1, 1]
+step   5 loss=1.0921 logits_absmax=0.333 pred=[0, 0, 0, 0] true=[1, 1, 1, 1]
+  [opt] step 7 grad_norm=3.8900 bad_params=0 []
+  [opt] after clip grad_absmax=9.5806e-02
+  [opt] step 11 grad_norm=1.4133 bad_params=0 []
+  [opt] after clip grad_absmax=8.3478e-02
+  [opt] step 15 grad_norm=1.4403 bad_params=0 []
+  [opt] after clip grad_absmax=1.8770e-01
+  [opt] step 19 grad_norm=1.7491 bad_params=0 []
+  [opt] after clip grad_absmax=1.0639e-01
+  [opt] step 23 grad_norm=2.9572 bad_params=0 []
+  [opt] after clip grad_absmax=8.9694e-02
+  [opt] step 27 grad_norm=2.7526 bad_params=0 []
+  [opt] after clip grad_absmax=1.4190e-01
+  [opt] step 31 grad_norm=1.2271 bad_params=0 []
+  [opt] after clip grad_absmax=1.3666e-01
+  [opt] step 35 grad_norm=3.2365 bad_params=0 []
+  [opt] after clip grad_absmax=9.0407e-02
+  [opt] step 39 grad_norm=2.9243 bad_params=0 []
+  [opt] after clip grad_absmax=9.9639e-02
+step  39 loss=0.9871 logits_absmax=0.337 pred=[1, 0, 0, 1] true=[0, 1, 1, 1]
+  [opt] step 43 grad_norm=2.5254 bad_params=0 []
+  [opt] after clip grad_absmax=9.7224e-02
+  [opt] step 47 grad_norm=3.0020 bad_params=0 []
+  [opt] after clip grad_absmax=8.7608e-02
+  [opt] step 51 grad_norm=1.3837 bad_params=0 []
+  [opt] after clip grad_absmax=1.2615e-01
+  [opt] step 55 grad_norm=2.7238 bad_params=0 []
+  [opt] after clip grad_absmax=1.1704e-01
+  [opt] step 59 grad_norm=1.3322 bad_params=0 []
+  [opt] after clip grad_absmax=1.2380e-01
+skipped 0 of 61

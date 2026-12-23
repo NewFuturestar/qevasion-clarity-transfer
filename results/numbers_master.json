@@ -1,0 +1,983 @@
+{
+  "meta": {
+    "source": "S1–S5 本次重跑结果",
+    "old_assets_used": false,
+    "official_split": "train 3448 / test 308（官方口径，不去重）",
+    "dedup_split": "train 2062 唯一问答对 / test 191 唯一问答对（去重口径）"
+  },
+  "table1_data_stats": {
+    "train": {
+      "n": 3448,
+      "missing": 0,
+      "avg_q_words": 61.5,
+      "avg_a_words": 293.6
+    },
+    "test": {
+      "n": 308,
+      "missing": 0,
+      "avg_q_words": 58.5,
+      "avg_a_words": 326.3
+    },
+    "transfer_train": {
+      "n": 3000,
+      "missing": 0,
+      "avg_q_words": 9.9,
+      "avg_a_words": 26.2,
+      "note": "QNLI train 每类采样 1500，共 3000；长度由 s5 适配器实测"
+    },
+    "transfer_test": {
+      "n": 2000,
+      "missing": 0,
+      "avg_q_words": 10.0,
+      "avg_a_words": 27.6,
+      "note": "QNLI validation 分层采样 2000；长度由 s5 适配器实测"
+    },
+    "unit": "词（whitespace 分词）"
+  },
+  "labels": {
+    "three": [
+      "Clear Reply",
+      "Ambivalent",
+      "Clear Non-Reply"
+    ],
+    "nine_dist": {
+      "Explicit": 1052,
+      "Dodging": 706,
+      "Implicit": 488,
+      "General": 386,
+      "Deflection": 381,
+      "Declining to answer": 145,
+      "Claims ignorance": 119,
+      "Clarification": 92,
+      "Partial/half-answer": 79
+    },
+    "map9to3": {
+      "Explicit": "Clear Reply",
+      "Dodging": "Ambivalent",
+      "Implicit": "Ambivalent",
+      "General": "Ambivalent",
+      "Deflection": "Ambivalent",
+      "Partial/half-answer": "Ambivalent",
+      "Declining to answer": "Clear Non-Reply",
+      "Claims ignorance": "Clear Non-Reply",
+      "Clarification": "Clear Non-Reply"
+    },
+    "consistency": 1.0,
+    "consistent_rows": 3448,
+    "total_rows": 3448
+  },
+  "eda": {
+    "imbalance_train": {
+      "max_min_ratio": 5.73,
+      "majority_share": 0.5916,
+      "entropy_bits": 1.3087,
+      "max_entropy_bits": 1.585
+    },
+    "imbalance_test": {
+      "max_min_ratio": 8.96,
+      "majority_share": 0.6688,
+      "entropy_bits": 1.1711,
+      "max_entropy_bits": 1.585
+    },
+    "majority_baseline": {
+      "predict": "Ambivalent",
+      "accuracy": 0.6688,
+      "macro_p": 0.2229,
+      "macro_r": 0.3333,
+      "macro_f1": 0.2672,
+      "note": "3 类中仅 1 类非零，另外两类 P/R/F1 均为 0。"
+    },
+    "noise_train": {
+      "n_rows": 3448,
+      "n_unique_pairs": 2062,
+      "duplicate_rows": 1386,
+      "dup_ratio": 0.402,
+      "conflict_groups": 431,
+      "conflict_ratio_of_groups": 0.209,
+      "groups_3way_conflict": 12,
+      "ceiling_acc_row_level": 0.8619,
+      "ceiling_acc_pair_level": 1.0,
+      "note": "同一问答对存在多标签，等价于不可约标注噪声。行级上限=按众数作答的准确率；对唯一问答对去重后，任何确定性模型理论上可 100% 复现众数标签，故 pair 级上限为 1.0。"
+    },
+    "noise_test": {
+      "n_rows": 308,
+      "n_unique_pairs": 191,
+      "duplicate_rows": 117,
+      "dup_ratio": 0.3799,
+      "conflict_groups": 37,
+      "conflict_ratio_of_groups": 0.1937,
+      "groups_3way_conflict": 1,
+      "ceiling_acc_row_level": 0.8734,
+      "ceiling_acc_pair_level": 1.0,
+      "note": "同一问答对存在多标签，等价于不可约标注噪声。行级上限=按众数作答的准确率；对唯一问答对去重后，任何确定性模型理论上可 100% 复现众数标签，故 pair 级上限为 1.0。"
+    },
+    "leakage": {
+      "cross_split_identical_pairs": 0,
+      "test_duplicate_rows": 117,
+      "test_group_field_missing": true,
+      "train_presidents": [
+        "Barack Obama",
+        "Donald J. Trump",
+        "George W. Bush",
+        "Joseph R. Biden"
+      ],
+      "note": "跨划分无完全相同样本；但 train 内部重复率极高，随机划分会把同一问答对分到训练与验证两侧，必须按问答对分组划分或先去重。test 缺总统字段，无法做总统层面重叠检查，改用 train 内留一总统验证近似衡量同源风险。"
+    },
+    "annotator": {
+      "n_with_votes": 308,
+      "n_valid_mapped": 308,
+      "unanimous_rate": 0.7273,
+      "tie_count": 2,
+      "tie_ratio": 0.0065,
+      "agreement_with_final": 0.9935,
+      "note": "三人投票映射到 3 类后，一致率与并列率反映主观任务本身的不确定性；并列（TIE）比例即三人各执一词的样本占比。"
+    },
+    "length_by_class": {
+      "Clear Reply": {
+        "n": 1052,
+        "a_words_mean": 272.0,
+        "a_words_median": 194.0,
+        "q_words_mean": 56.2
+      },
+      "Ambivalent": {
+        "n": 2040,
+        "a_words_mean": 331.9,
+        "a_words_median": 243.5,
+        "q_words_mean": 66.1
+      },
+      "Clear Non-Reply": {
+        "n": 356,
+        "a_words_mean": 137.8,
+        "a_words_median": 39.5,
+        "q_words_mean": 50.7
+      }
+    },
+    "by_president": {
+      "Barack Obama": {
+        "n": 1010,
+        "ambivalent_share": 0.6812,
+        "dist": {
+          "Ambivalent": 688,
+          "Clear Reply": 226,
+          "Clear Non-Reply": 96
+        }
+      },
+      "Donald J. Trump": {
+        "n": 1325,
+        "ambivalent_share": 0.5562,
+        "dist": {
+          "Ambivalent": 737,
+          "Clear Reply": 432,
+          "Clear Non-Reply": 156
+        }
+      },
+      "George W. Bush": {
+        "n": 714,
+        "ambivalent_share": 0.57,
+        "dist": {
+          "Ambivalent": 407,
+          "Clear Reply": 245,
+          "Clear Non-Reply": 62
+        }
+      },
+      "Joseph R. Biden": {
+        "n": 399,
+        "ambivalent_share": 0.5213,
+        "dist": {
+          "Ambivalent": 208,
+          "Clear Reply": 149,
+          "Clear Non-Reply": 42
+        }
+      }
+    }
+  },
+  "table3_overall": [
+    {
+      "model": "多数类基线",
+      "accuracy": 0.6688,
+      "macro_p": 0.2229,
+      "macro_r": 0.3333,
+      "macro_f1": 0.2672,
+      "note": "恒预测 Ambivalent；官方 test 308 行"
+    },
+    {
+      "model": "TF-IDF + LR",
+      "accuracy": 0.5779,
+      "macro_p": 0.4666,
+      "macro_r": 0.433,
+      "macro_f1": 0.4422,
+      "note": "unigram+bigram, max_features=60000；3 种子 lbfgs 完全一致，std=0；官方口径"
+    },
+    {
+      "model": "预训练表示（DeBERTa-v3-base 冻结）",
+      "accuracy": 0.4221,
+      "macro_p": 0.3849,
+      "macro_r": 0.4455,
+      "macro_f1": 0.3852,
+      "note": "768 维均值池化 + LR；3 种子 std=0；官方口径"
+    },
+    {
+      "model": "预训练模型 + 改进（DeBERTa 微调）",
+      "accuracy": 0.5606,
+      "macro_p": 0.4096,
+      "macro_r": 0.3966,
+      "macro_f1": 0.3602,
+      "note": "去重 2062 对 + 按问答对分组划分；3 种子均值±标准差；官方 test 308 行"
+    },
+    {
+      "model": "迁移数据模型（QNLI 上训练/测试）",
+      "accuracy": 0.8085,
+      "macro_p": 0.5391,
+      "macro_r": 0.5391,
+      "macro_f1": 0.539,
+      "note": "表3 第5行按模板保留；测试集为 QNLI 2000 条（非 QEvasion test），不可与前四行直接横比"
+    }
+  ],
+  "table4_best_per_class": {
+    "model": "DeBERTa-v3-base 微调（seed 42）",
+    "classes": {
+      "Clear Reply": {
+        "n": 79,
+        "p": 0.3333,
+        "r": 0.0886,
+        "f1": 0.14
+      },
+      "Ambivalent": {
+        "n": 206,
+        "p": 0.7063,
+        "r": 0.9223,
+        "f1": 0.8
+      },
+      "Clear Non-Reply": {
+        "n": 23,
+        "p": 0.1667,
+        "r": 0.1304,
+        "f1": 0.1463
+      }
+    },
+    "macro": {
+      "p": 0.4021,
+      "r": 0.3804,
+      "f1": 0.3621
+    }
+  },
+  "table2_config": [
+    {
+      "model": "TF-IDF + LR",
+      "dim": 60000,
+      "max_len": "全文（无截断）",
+      "lr": "不适用（lbfgs）",
+      "epochs": "不适用",
+      "seeds": "42 / 2024 / 2025"
+    },
+    {
+      "model": "DeBERTa-v3-base 冻结表示 + LR",
+      "dim": 768,
+      "max_len": "512 token",
+      "lr": "不适用（lbfgs）",
+      "epochs": "不适用",
+      "seeds": "42 / 2024 / 2025"
+    },
+    {
+      "model": "DeBERTa-v3-base 微调",
+      "dim": 768,
+      "max_len": "512 token",
+      "lr": 2e-05,
+      "epochs": 2,
+      "seeds": "42 / 2024 / 2025（batch 4 × grad_accum 4，参数 fp32 + bf16 autocast，类别加权，按问答对分组划分）"
+    },
+    {
+      "model": "迁移线性探针（QNLI）",
+      "dim": 768,
+      "max_len": "512 token",
+      "lr": "不适用（lbfgs）",
+      "epochs": "不适用",
+      "seeds": "42 / 2024 / 2025"
+    }
+  ],
+  "hierarchy": {
+    "eval_split": "去重 test 191 个唯一问答对",
+    "nine_class_cv": {
+      "accuracy": 0.2847,
+      "macro_f1": 0.2536,
+      "macro_p": 0.2499,
+      "macro_r": 0.2823
+    },
+    "coarse_direct": {
+      "accuracy": 0.4293,
+      "macro_p": 0.4287,
+      "macro_r": 0.4792,
+      "macro_f1": 0.427,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.2737,
+          "r": 0.4727,
+          "f1": 0.3467
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.6486,
+          "r": 0.3934,
+          "f1": 0.4898
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.3636,
+          "r": 0.5714,
+          "f1": 0.4444
+        }
+      }
+    },
+    "coarse_bottom_up": {
+      "accuracy": 0.6387,
+      "macro_p": 0.5218,
+      "macro_r": 0.5397,
+      "macro_f1": 0.4869,
+      "per_class": {
+        "Clear Reply": {
+          "n": 55,
+          "p": 0.4167,
+          "r": 0.0909,
+          "f1": 0.1493
+        },
+        "Ambivalent": {
+          "n": 122,
+          "p": 0.675,
+          "r": 0.8852,
+          "f1": 0.766
+        },
+        "Clear Non-Reply": {
+          "n": 14,
+          "p": 0.4737,
+          "r": 0.6429,
+          "f1": 0.5455
+        }
+      }
+    },
+    "best_alpha": 0.3,
+    "best_macro_f1": 0.4942,
+    "improvement": 0.0672,
+    "nmi": 0.0649,
+    "ari": 0.0362,
+    "alpha_curve": [
+      {
+        "alpha": 0.0,
+        "accuracy": 0.6387,
+        "macro_p": 0.5218,
+        "macro_r": 0.5397,
+        "macro_f1": 0.4869,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.4167,
+            "r": 0.0909,
+            "f1": 0.1493
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.675,
+            "r": 0.8852,
+            "f1": 0.766
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4737,
+            "r": 0.6429,
+            "f1": 0.5455
+          }
+        }
+      },
+      {
+        "alpha": 0.05,
+        "accuracy": 0.6335,
+        "macro_p": 0.5104,
+        "macro_r": 0.5369,
+        "macro_f1": 0.4847,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.3846,
+            "r": 0.0909,
+            "f1": 0.1471
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.673,
+            "r": 0.877,
+            "f1": 0.7616
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4737,
+            "r": 0.6429,
+            "f1": 0.5455
+          }
+        }
+      },
+      {
+        "alpha": 0.1,
+        "accuracy": 0.6335,
+        "macro_p": 0.5104,
+        "macro_r": 0.5369,
+        "macro_f1": 0.4847,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.3846,
+            "r": 0.0909,
+            "f1": 0.1471
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.673,
+            "r": 0.877,
+            "f1": 0.7616
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4737,
+            "r": 0.6429,
+            "f1": 0.5455
+          }
+        }
+      },
+      {
+        "alpha": 0.15,
+        "accuracy": 0.6335,
+        "macro_p": 0.51,
+        "macro_r": 0.5369,
+        "macro_f1": 0.4897,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.3571,
+            "r": 0.0909,
+            "f1": 0.1449
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.673,
+            "r": 0.877,
+            "f1": 0.7616
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.5,
+            "r": 0.6429,
+            "f1": 0.5625
+          }
+        }
+      },
+      {
+        "alpha": 0.2,
+        "accuracy": 0.6126,
+        "macro_p": 0.471,
+        "macro_r": 0.526,
+        "macro_f1": 0.4716,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2941,
+            "r": 0.0909,
+            "f1": 0.1389
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6688,
+            "r": 0.8443,
+            "f1": 0.7464
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.45,
+            "r": 0.6429,
+            "f1": 0.5294
+          }
+        }
+      },
+      {
+        "alpha": 0.25,
+        "accuracy": 0.6178,
+        "macro_p": 0.4918,
+        "macro_r": 0.5354,
+        "macro_f1": 0.4878,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.35,
+            "r": 0.1273,
+            "f1": 0.1867
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6755,
+            "r": 0.8361,
+            "f1": 0.7473
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.45,
+            "r": 0.6429,
+            "f1": 0.5294
+          }
+        }
+      },
+      {
+        "alpha": 0.3,
+        "accuracy": 0.6178,
+        "macro_p": 0.4972,
+        "macro_r": 0.5387,
+        "macro_f1": 0.4942,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.3636,
+            "r": 0.1455,
+            "f1": 0.2078
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6779,
+            "r": 0.8279,
+            "f1": 0.7454
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.45,
+            "r": 0.6429,
+            "f1": 0.5294
+          }
+        }
+      },
+      {
+        "alpha": 0.35,
+        "accuracy": 0.6021,
+        "macro_p": 0.4804,
+        "macro_r": 0.5305,
+        "macro_f1": 0.4869,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.32,
+            "r": 0.1455,
+            "f1": 0.2
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6712,
+            "r": 0.8033,
+            "f1": 0.7313
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.45,
+            "r": 0.6429,
+            "f1": 0.5294
+          }
+        }
+      },
+      {
+        "alpha": 0.4,
+        "accuracy": 0.5812,
+        "macro_p": 0.4626,
+        "macro_r": 0.5196,
+        "macro_f1": 0.4773,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2759,
+            "r": 0.1455,
+            "f1": 0.1905
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.662,
+            "r": 0.7705,
+            "f1": 0.7121
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.45,
+            "r": 0.6429,
+            "f1": 0.5294
+          }
+        }
+      },
+      {
+        "alpha": 0.45,
+        "accuracy": 0.5654,
+        "macro_p": 0.4484,
+        "macro_r": 0.4937,
+        "macro_f1": 0.4624,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2647,
+            "r": 0.1636,
+            "f1": 0.2022
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6594,
+            "r": 0.7459,
+            "f1": 0.7
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4211,
+            "r": 0.5714,
+            "f1": 0.4848
+          }
+        }
+      },
+      {
+        "alpha": 0.5,
+        "accuracy": 0.5654,
+        "macro_p": 0.4574,
+        "macro_r": 0.5003,
+        "macro_f1": 0.4723,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2821,
+            "r": 0.2,
+            "f1": 0.234
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6692,
+            "r": 0.7295,
+            "f1": 0.698
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4211,
+            "r": 0.5714,
+            "f1": 0.4848
+          }
+        }
+      },
+      {
+        "alpha": 0.55,
+        "accuracy": 0.5602,
+        "macro_p": 0.4587,
+        "macro_r": 0.5009,
+        "macro_f1": 0.4742,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2857,
+            "r": 0.2182,
+            "f1": 0.2474
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6692,
+            "r": 0.7131,
+            "f1": 0.6905
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4211,
+            "r": 0.5714,
+            "f1": 0.4848
+          }
+        }
+      },
+      {
+        "alpha": 0.6,
+        "accuracy": 0.5602,
+        "macro_p": 0.4628,
+        "macro_r": 0.5042,
+        "macro_f1": 0.4785,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2955,
+            "r": 0.2364,
+            "f1": 0.2626
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6719,
+            "r": 0.7049,
+            "f1": 0.688
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4211,
+            "r": 0.5714,
+            "f1": 0.4848
+          }
+        }
+      },
+      {
+        "alpha": 0.65,
+        "accuracy": 0.534,
+        "macro_p": 0.456,
+        "macro_r": 0.4972,
+        "macro_f1": 0.4727,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.283,
+            "r": 0.2727,
+            "f1": 0.2778
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6639,
+            "r": 0.6475,
+            "f1": 0.6556
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4211,
+            "r": 0.5714,
+            "f1": 0.4848
+          }
+        }
+      },
+      {
+        "alpha": 0.7,
+        "accuracy": 0.5131,
+        "macro_p": 0.4525,
+        "macro_r": 0.493,
+        "macro_f1": 0.4682,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2787,
+            "r": 0.3091,
+            "f1": 0.2931
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6577,
+            "r": 0.5984,
+            "f1": 0.6266
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4211,
+            "r": 0.5714,
+            "f1": 0.4848
+          }
+        }
+      },
+      {
+        "alpha": 0.75,
+        "accuracy": 0.4921,
+        "macro_p": 0.4464,
+        "macro_r": 0.492,
+        "macro_f1": 0.4608,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2857,
+            "r": 0.3636,
+            "f1": 0.32
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6535,
+            "r": 0.541,
+            "f1": 0.5919
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4,
+            "r": 0.5714,
+            "f1": 0.4706
+          }
+        }
+      },
+      {
+        "alpha": 0.8,
+        "accuracy": 0.4764,
+        "macro_p": 0.4419,
+        "macro_r": 0.4871,
+        "macro_f1": 0.4542,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.28,
+            "r": 0.3818,
+            "f1": 0.3231
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6458,
+            "r": 0.5082,
+            "f1": 0.5688
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.4,
+            "r": 0.5714,
+            "f1": 0.4706
+          }
+        }
+      },
+      {
+        "alpha": 0.85,
+        "accuracy": 0.4555,
+        "macro_p": 0.4233,
+        "macro_r": 0.4585,
+        "macro_f1": 0.4276,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2683,
+            "r": 0.4,
+            "f1": 0.3212
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6517,
+            "r": 0.4754,
+            "f1": 0.5498
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.35,
+            "r": 0.5,
+            "f1": 0.4118
+          }
+        }
+      },
+      {
+        "alpha": 0.9,
+        "accuracy": 0.4503,
+        "macro_p": 0.4269,
+        "macro_r": 0.4624,
+        "macro_f1": 0.4279,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2759,
+            "r": 0.4364,
+            "f1": 0.338
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6548,
+            "r": 0.4508,
+            "f1": 0.534
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.35,
+            "r": 0.5,
+            "f1": 0.4118
+          }
+        }
+      },
+      {
+        "alpha": 0.95,
+        "accuracy": 0.4293,
+        "macro_p": 0.4171,
+        "macro_r": 0.4515,
+        "macro_f1": 0.4152,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2637,
+            "r": 0.4364,
+            "f1": 0.3288
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6375,
+            "r": 0.418,
+            "f1": 0.505
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.35,
+            "r": 0.5,
+            "f1": 0.4118
+          }
+        }
+      },
+      {
+        "alpha": 1.0,
+        "accuracy": 0.4293,
+        "macro_p": 0.4287,
+        "macro_r": 0.4792,
+        "macro_f1": 0.427,
+        "per_class": {
+          "Clear Reply": {
+            "n": 55,
+            "p": 0.2737,
+            "r": 0.4727,
+            "f1": 0.3467
+          },
+          "Ambivalent": {
+            "n": 122,
+            "p": 0.6486,
+            "r": 0.3934,
+            "f1": 0.4898
+          },
+          "Clear Non-Reply": {
+            "n": 14,
+            "p": 0.3636,
+            "r": 0.5714,
+            "f1": 0.4444
+          }
+        }
+      }
+    ],
+    "note": "与 HYDRA 的每层一个分类头 + 共享编码器同构；该组数字在去重 test 上评估，不与表3 官方口径混算，但两者粗层直接预测 0.4270 与迁移实验 A 设置完全一致，可互为交叉验证。"
+  },
+  "table7_transfer": {
+    "target": "QNLI（nyu-mll/glue qnli）",
+    "why_not_wildguardmix": "allenai/wildguardmix 为 gated=auto，需 HF 账号同意条款并授权 token；本次未获授权，按预案改用同属作业四选一、公开可用的 QNLI，并如实记录限制。",
+    "target_test_dist": {
+      "Clear Non-Reply": 1011,
+      "Clear Reply": 989
+    },
+    "rows": [
+      {
+        "setting": "原方法基线",
+        "accuracy": 0.4293,
+        "accuracy_std": 0.0,
+        "macro_f1": 0.427,
+        "macro_f1_std": 0.0,
+        "binary_macro_f1": 0.6022
+      },
+      {
+        "setting": "迁移数据基线",
+        "accuracy": 0.8085,
+        "accuracy_std": 0.0,
+        "macro_f1": 0.539,
+        "macro_f1_std": 0.0,
+        "binary_macro_f1": 0.8085
+      },
+      {
+        "setting": "直接迁移",
+        "accuracy": 0.2635,
+        "accuracy_std": 0.0,
+        "macro_f1": 0.2422,
+        "macro_f1_std": 0.0,
+        "binary_macro_f1": 0.3633
+      },
+      {
+        "setting": "适配后训练",
+        "accuracy": 0.6987,
+        "accuracy_std": 0.0133,
+        "macro_f1": 0.4638,
+        "macro_f1_std": 0.0086,
+        "binary_macro_f1": 0.6958
+      }
+    ],
+    "note": "A/C/D 的输出含 Ambivalent 类但 QNLI 真值仅两类，三分类 Macro-F1 会受缺类惩罚；binary_macro_f1 为只在两类上计算的公平参照。"
+  },
+  "figures": [
+    "figs/fig1_label_dist.png",
+    "figs/fig2_length_dist.png",
+    "figs/fig3_confusion.png",
+    "figs/fig4_alpha_curve.png"
+  ]
+}
